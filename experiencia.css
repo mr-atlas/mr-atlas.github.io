@@ -1,0 +1,106 @@
+#experiencia{
+  padding-block:clamp(48px,6vw,80px);
+  --picture:clamp(160px,16.2vw,196px);
+  --space:clamp(24px,4vw,56px);
+  --row-pad:20px;
+}
+.role-defs{position:absolute;pointer-events:none}
+.jobs{margin-top:clamp(22px,3vw,38px)}
+.job{
+  position:relative;
+  padding-block:var(--row-pad);
+  min-height:calc(var(--picture) * .6 + 2 * var(--row-pad));
+  border-top:1px solid var(--line);
+}
+.job+.job{margin:0;padding-block:var(--row-pad)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job summary{
+  position:static;display:flex;align-items:center;min-height:calc(var(--picture) * .6);
+  padding:0 56px 0 calc(var(--picture) + var(--space));line-height:1.4;
+}
+.job[open] summary{min-height:0}
+.job .job-art{
+  position:absolute;left:0;top:50%;transform:translateY(-50%);width:var(--picture);height:auto;
+  background:radial-gradient(ellipse at center,#54378275 0%,#3d2b6433 55%,transparent 73%);
+}
+.job-title small{font-weight:550}
+.job-title strong{margin:5px 0;font-size:clamp(1.22rem,1.74vw,1.5rem);line-height:1.25}
+.job summary::after{
+  display:grid;place-items:center;top:50%;right:1px;transform:translateY(-50%);
+  width:39px;height:39px;border:1px solid #4c435e;background:#211d30;
+  border-radius:50%;font-size:1.35rem;line-height:1;color:#dbc6ff;
+}
+.job[open] summary::after{top:calc(var(--row-pad) + 44px);background:#382959;border-color:#9474c5}
+.job summary:is(:hover,:focus-visible)::after{border-color:var(--accent);background:#4d3876}
+.job summary:is(:hover,:focus-visible) strong{color:#dac3ff}
+.job p{
+  margin:12px 55px 0 calc(var(--picture) + var(--space));
+  max-width:46rem;text-wrap:pretty;
+}
+@media(max-width:900px){
+  #experiencia{--picture:150px;--space:22px}
+  .job summary{padding-right:45px}
+  .job p{margin-right:0}
+}
+@media(max-width:700px){
+  #experiencia{--picture:clamp(96px,24vw,140px);--space:15px}
+  .job summary,.job[open] summary{
+    position:relative;display:grid;grid-template-columns:var(--picture) 1fr;
+    padding:0 36px 0 0;gap:var(--space);min-height:0;
+  }
+  .job .job-art{position:static;transform:none;width:100%}
+  .job-title small{font-size:.875rem}
+  .job-title strong{font-size:1.12rem}
+  .job summary::after,.job[open] summary::after{top:50%;width:30px;height:30px;font-size:1.2rem}
+  .job p{margin:14px 0 0}
+}
+@media(max-width:465px){
+  #experiencia{--picture:clamp(80px,22vw,102px);--space:10px}
+  .job summary,.job[open] summary{padding-right:26px}
+  .job-title strong{font-size:1.04rem}
+  .job-title small{font-size:.82rem}
+  .job-title{font-size:.92rem}
+  .job summary::after,.job[open] summary::after{width:23px;height:23px;right:0;border:0;background:none}
+}
+@media(max-width:359px){
+  .job summary,.job[open] summary{grid-template-columns:1fr;padding:0}
+  .job .job-art{width:145px;justify-self:center}
+  .job-title{padding-right:33px}
+  .job summary::after,.job[open] summary::after{top:auto;bottom:23px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .job summary::after,.job-title strong{transition:background .25s,border-color .25s,color .25s}
+  @keyframes jobFloat{50%{translate:0 -6%}}
+  .job[open] .job-art{animation:jobFloat 4s ease-in-out infinite}
+  .job .job-art{transition:scale .35s ease,filter .35s ease}
+  .job summary:is(:hover,:focus-visible) .job-art{
+    scale:1.04;
+    filter:drop-shadow(0 3px 8px #b08aff48);
+  }
+  @keyframes jobTrace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes jobData{from{stroke-dashoffset:1;opacity:0}30%,80%{opacity:1}to{stroke-dashoffset:-.25;opacity:0}}
+  @keyframes jobLift{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+  @keyframes jobDrop{0%{opacity:0;translate:0 -24px}68%{opacity:1;translate:0 0}82%{translate:0 -3px}100%{translate:0 0}}
+  @keyframes jobUnfold{from{scale:1 .35}to{scale:1 1}}
+  @keyframes jobConveyor{0%{translate:-18px 0}100%{translate:0 0}}
+  @keyframes jobScan{0%{translate:0 -23px;opacity:0}15%,75%{opacity:1}100%{translate:0 26px;opacity:0}}
+  @keyframes jobSpin{to{rotate:180deg}}
+  @keyframes jobCap{0%{translate:0 0;rotate:0deg}45%{translate:0 -9px;rotate:6deg}100%{translate:0 0;rotate:0deg}}
+  @keyframes jobBread{0%{scale:.7 .3;opacity:.2}80%{scale:1 1.12}100%{scale:1 1}}
+  .job .job-art *{transform-box:fill-box;transform-origin:center}
+  .job-scan,.job-stream{opacity:0}
+  .playing .job-bar{transform-origin:bottom;animation:barras .85s var(--t) ease-out backwards}
+  .playing .job-stack{animation:jobLift .6s var(--t) ease-out backwards}
+  .playing .job-stream{stroke-dasharray:.25 1;animation:jobData 1.2s .32s 2 ease-in-out}
+  .playing .job-line{stroke-dasharray:1;animation:jobTrace 1.65s .55s ease-in-out backwards}
+  .playing .job-finish{animation:pop .5s 2.15s backwards}
+  .playing .job-awning{transform-origin:top;animation:jobUnfold .62s ease-out}
+  .playing .job-bread{transform-origin:bottom;animation:jobBread 1.2s .3s backwards}
+  .playing .job-tick{stroke-dasharray:1;animation:jobTrace .5s var(--t) ease-out backwards}
+  .playing .job-content{animation:jobLift .55s ease-out}
+  .playing .job-cap{animation:jobCap 2.2s ease-in-out}
+  .playing .job-belt{animation:jobConveyor .83s ease-out}
+  .playing .job-wheel{animation:jobSpin .83s ease-out}
+  .playing .job-scan{animation:jobScan .95s .75s ease-in-out 2 alternate;filter:drop-shadow(0 0 3px #7ef7df)}
+  .playing .job-coin{animation:jobDrop .54s var(--t) ease-in-out backwards}
+}
